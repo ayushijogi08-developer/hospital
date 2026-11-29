@@ -1,0 +1,13 @@
+# Temporary scratch files and test profiles
+scratch/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo

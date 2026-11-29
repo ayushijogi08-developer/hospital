@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>પાનું મળ્યું નથી | 404 - સંજીવની આયુર્વેદ પંચકર્મ હોસ્પિટલ</title>
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .error-page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 30%, #FBF7EF 0%, #F3EBDC 100%);
+      padding: clamp(2rem, 5vw, 4rem) var(--container-gutter);
+      text-align: center;
+    }
+    .error-card {
+      max-width: 600px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .error-code {
+      font-family: var(--font-en-head);
+      font-size: clamp(5rem, 12vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--forest);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .error-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.25rem auto;
+    }
+    .error-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .error-desc {
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .error-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .error-logo-row {
+      margin-bottom: 1.5rem;
+    }
+    .error-logo-row img {
+      width: auto;
+      height: 64px;
+      max-width: 84px;
+      object-fit: contain;
+      border-radius: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page-wrapper">
+    <div class="error-card">
+      <div class="error-logo-row">
+        <a href="index.html" aria-label="Sanjivani Hospital Home">
+          <img src="assets/logo.svg" alt="સંજીવની આયુર્વેદ પંચકર્મ હોસ્પિટલ" width="84" height="64">
+        </a>
+      </div>
+      <div class="error-code">404</div>
+      <div class="error-divider"></div>
+      <h1 class="error-title" id="err-title">પાનું મળ્યું નથી / Page Not Found</h1>
+      <p class="error-desc" id="err-desc">
+        તમે જે પાનું શોધી રહ્યા છો તે અસ્તિત્વમાં નથી અથવા તેનું સરનામું બદલાઈ ગયું છે. કુદરતી સ્વાસ્થ્ય અને પંચકર્મ સારવાર માટે હોમ પેજ પર પાછા ફરો.
+      </p>
+      <div class="error-actions">
+        <a href="index.html" class="btn btn-primary" id="err-btn-home">
+          <span>મુખ્ય પૃષ્ઠ પર જાઓ</span>
+        </a>
+        <a href="https://wa.me/919825173178" target="_blank" rel="noopener" class="btn btn-outline" id="err-btn-wa">
+          <span>વોટ્સએપ પર પૂછો</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    // Trilingual reactivity based on stored preference
+    try {
+      const lang = localStorage.getItem('sanjivani_lang') || 'gu';
+      document.documentElement.lang = lang;
+      if (lang === 'en') {
+        document.title = 'Page Not Found | 404 - Sanjivani Ayurved Hospital';
+        document.getElementById('err-title').textContent = 'Page Not Found';
+        document.getElementById('err-desc').textContent = 'The page you are looking for does not exist or has been moved. Return to the home page for authentic Ayurvedic healing and consultation.';
+        document.getElementById('err-btn-home').querySelector('span').textContent = 'Return to Homepage';
+        document.getElementById('err-btn-wa').querySelector('span').textContent = 'Ask on WhatsApp';
+      } else if (lang === 'hi') {
+        document.title = 'पृष्ठ नहीं मिला | 404 - संजीवनी आयुर्वेद हॉस्पिटल';
+        document.getElementById('err-title').textContent = 'पृष्ठ नहीं मिला (Page Not Found)';
+        document.getElementById('err-desc').textContent = 'आप जिस पृष्ठ को खोज रहे हैं वह मौजूद नहीं है या उसका पता बदल गया है। प्राकृतिक स्वास्थ्य और पंचकर्म उपचार के लिए मुख्य पृष्ठ पर वापस जाएं।';
+        document.getElementById('err-btn-home').querySelector('span').textContent = 'मुख्य पृष्ठ पर जाएं';
+        document.getElementById('err-btn-wa').querySelector('span').textContent = 'व्हाट्सएप पर पूछें';
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
