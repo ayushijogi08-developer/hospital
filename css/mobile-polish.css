@@ -1,0 +1,1089 @@
+/* ===================================================================
+   MOBILE POLISH: one-screen hero, compact trust card,
+   readable single-column treatment cards, larger text
+   =================================================================== */
+
+/* 1. Big lotus behind the text; Book + Call buttons stay on the first screen */
+@media (max-width: 900px) {
+  .hx-hero {
+    --lotus: clamp(270px, 47vh, 480px);
+    padding-top: 0;
+    padding-bottom: 6.5rem;
+  }
+
+  @supports (height: 1svh) {
+    .hx-hero {
+      --lotus: clamp(270px, 47svh, 480px);
+    }
+  }
+
+  .hx-grid {
+    gap: 0;
+  }
+
+  .hx-visual {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--lotus);
+    max-width: 118vw;
+    order: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hx-lotus {
+    width: 100%;
+    margin: 0;
+  }
+
+  .hx-badge {
+    display: none;
+  }
+
+  .hx-text {
+    position: relative;
+    z-index: 2;
+    padding-top: calc(var(--lotus) * 0.77);
+  }
+
+  .hx-rule {
+    display: none;
+  }
+
+  .hx-hero .hero-gold-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .hx-hero .hero-title {
+    margin-bottom: 0.65rem;
+  }
+
+  .hx-hero .hero-subtext {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hx-hero .hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.3rem);
+    line-height: 1.12;
+  }
+
+  html[lang="gu"] .hx-hero .hero-title,
+  html[lang="hi"] .hx-hero .hero-title {
+    line-height: 1.22;
+  }
+
+  .hx-buttons {
+    gap: 0.6rem;
+  }
+
+  .hx-hero .hero-buttons-wrap .btn {
+    min-height: 48px;
+    padding-block: 0.7rem;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  .hx-hero {
+    --lotus: clamp(190px, 38vh, 480px);
+  }
+}
+
+@media (max-width: 900px) and (max-height: 600px) {
+  .hx-hero {
+    --lotus: clamp(160px, 33vh, 480px);
+  }
+
+  .hx-hero .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .hx-hero .hero-gold-label {
+    display: none;
+  }
+
+  .hx-hero .hero-subtext {
+    -webkit-line-clamp: 2;
+    margin-bottom: 0.8rem;
+  }
+
+  .hx-hero .hero-buttons-wrap .btn {
+    min-height: 44px;
+    padding-block: 0.55rem;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .hx-hero .hero-subtext {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* 2. Trust card: compact 2 x 2 grid */
+@media (max-width: 640px) {
+  .trust-strip-band {
+    margin-top: -3rem;
+  }
+
+  .trust-strip-band .trust-band-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trust-strip-band .trust-band-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1rem 0.6rem;
+    border-bottom: 0;
+  }
+
+  .trust-strip-band .trust-band-item::after {
+    display: none !important;
+  }
+
+  .trust-strip-band .trust-band-item:nth-child(odd) {
+    border-right: 1px solid rgba(181, 139, 62, 0.28);
+  }
+
+  .trust-strip-band .trust-band-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(181, 139, 62, 0.28);
+  }
+
+  .trust-strip-band .trust-band-text {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .trust-strip-band .trust-band-icon-wrap {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* 3 + 4. Treatment cards: one column, icon beside text, full descriptions */
+@media (max-width: 640px) {
+  .treatments-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .treatment-card,
+  .treatment-card-wide {
+    grid-column: auto;
+    padding: 16px 16px 6px;
+  }
+
+  .treatment-card-top {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+
+  .treatment-card-top .treatment-icon-box {
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+  }
+
+  .treatment-card-top .treatment-card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .treatment-card-top .treatment-card-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .treatment-card-top .treatment-chips-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0.7rem;
+    gap: 0.35rem;
+  }
+
+  .treatment-chip {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .treatment-card-bottom {
+    padding-top: 0.25rem;
+  }
+}
+
+/* 5. Larger secondary text on phones */
+@media (max-width: 640px) {
+  .process-step-desc {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+
+  .process-step-title {
+    font-size: 1.05rem;
+  }
+
+  .faq-answer,
+  .faq-answer p {
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+}
+
+/* 6. Keep the hospital name fully visible in the header on small phones */
+@media (max-width: 430px) {
+  .brand-main-title {
+    font-size: 1.02rem;
+  }
+
+  .header-actions .lang-switch-box button {
+    min-width: 38px;
+    padding-inline: 0.45rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .brand-identity {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-main-title {
+    font-size: 0.88rem;
+  }
+
+  .header-actions .lang-switch-box button {
+    min-width: 34px;
+    padding-inline: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .brand-logo-img {
+    height: 30px;
+    max-width: 38px;
+  }
+}
+
+/* 7. Doctor card: compact so the whole card fits on one phone screen */
+@media (max-width: 640px) {
+  .doctor-section {
+    padding-block: 1.5rem;
+  }
+
+  .doctor-profile-card {
+    padding: 1rem;
+  }
+
+  .doctor-card-grid {
+    grid-template-columns: 112px 1fr;
+    column-gap: 14px;
+    row-gap: 0.7rem;
+    align-items: start;
+    text-align: left;
+  }
+
+  .doctor-meta-wrap {
+    display: contents;
+  }
+
+  .doctor-portrait-frame {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 112px;
+    max-width: none;
+    height: 148px;
+    margin: 0;
+    border-radius: 56px 56px 10px 10px;
+  }
+
+  .doctor-meta-wrap .eyebrow {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    align-self: end;
+  }
+
+  .doctor-name-row {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .doctor-name {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .doctor-role-title {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    margin: 0;
+    align-self: start;
+  }
+
+  .doctor-bio-text {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .doctor-quote-box {
+    grid-column: 1 / -1;
+    border-top: 0;
+    border-left: 2.5px solid var(--gold);
+    padding: 0 0 0 0.8rem;
+    margin: 0;
+  }
+
+  .doctor-quote-line {
+    font-size: 1.02rem;
+  }
+
+  .doctor-meta-wrap>div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .doctor-meta-wrap .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+}
+
+/* 8. Tighter vertical spacing on phones (removes extra gaps) */
+@media (max-width: 640px) {
+  .section-header-center {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .gold-leaf-divider {
+    margin: 0.75rem auto;
+  }
+
+  .pk-timeline-stage {
+    margin: 1.75rem 0 1.25rem;
+  }
+
+  .faq-accordion {
+    margin-top: 0;
+    gap: 0.7rem;
+  }
+
+  .about-grid {
+    gap: 1.5rem;
+  }
+
+  .site-footer {
+    padding-top: 2.25rem;
+  }
+
+  .footer-top-grid {
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* 9. COMPACT TREATMENTS + PANCHKARMA ON PHONES (less scrolling) */
+@media (max-width: 640px) {
+
+  /* Treatments: 2-column tiles instead of one long list */
+  .treatments-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .treatment-card {
+    grid-column: auto;
+    padding: 14px 12px;
+  }
+
+  .treatment-card-wide {
+    grid-column: 1 / -1;
+  }
+
+  .treatment-card .treatment-card-top {
+    display: block;
+  }
+
+  .treatment-card .treatment-card-top .treatment-icon-box {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 0.6rem;
+  }
+
+  .treatment-card .treatment-card-top .treatment-card-title {
+    font-size: 1rem;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+
+  .treatment-card .treatment-card-top .treatment-card-desc {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+
+  /* wide cards (with chips) keep the icon-beside-text layout, full width */
+  .treatment-card-wide .treatment-card-top {
+    display: grid;
+  }
+
+  .treatment-card-wide .treatment-card-top .treatment-card-desc {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+  }
+
+  .treatment-card-bottom {
+    display: none;
+  }
+
+  /* "Consult" link: Book/Call bar already covers it */
+
+  /* Panchkarma: compact rows (icon left, text right) */
+  .pk-timeline-stage {
+    margin: 1.25rem 0 1rem;
+  }
+
+  .pk-timeline-track {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .pk-timeline-track::before {
+    display: none;
+  }
+
+  .pk-step-card {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    text-align: left;
+    padding: 0.75rem 0.9rem;
+    background: rgba(251, 247, 239, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 14px;
+  }
+
+  .pk-step-node {
+    grid-row: 1 / span 2;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+  }
+
+  .pk-step-name {
+    font-size: 1.05rem;
+    margin: 0 0 0.15rem;
+  }
+
+  .pk-step-desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .pk-footer-note {
+    margin-top: 1rem;
+  }
+}
+
+/* 10. Panchkarma: remove extra space above/below */
+@media (max-width: 640px) {
+  .panchkarma-section {
+    padding-top: 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .panchkarma-section .section-header-center {
+    margin-bottom: 0.5rem;
+  }
+
+  .panchkarma-section .section-title {
+    color: var(--ivory);
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .panchkarma-section .section-subtitle {
+    margin-top: 0.5rem;
+  }
+
+  .pk-footer-note {
+    margin-top: 0.75rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0;
+    font-size: 0.9rem;
+  }
+
+  .free-camp-section {
+    padding: 1.25rem 0;
+  }
+}
+
+/* 11. About section: compact on phones */
+@media (max-width: 640px) {
+  .about-section {
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .about-grid {
+    gap: 1.1rem;
+  }
+
+  .about-arch-frame {
+    height: 210px;
+    max-width: 100%;
+  }
+
+  .about-heading {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .about-body-text {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .about-values-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+
+  .about-value-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.35rem;
+  }
+
+  .about-value-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-value-title {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+}
+
+/* 12. FAQ: compact on phones */
+@media (max-width: 640px) {
+  .faq-section {
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .faq-section .section-header-center {
+    margin-bottom: 1rem;
+  }
+
+  .faq-section .section-title {
+    font-size: 1.35rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .faq-section .section-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .faq-accordion {
+    gap: 0.5rem;
+    margin-top: 0;
+  }
+
+  .faq-trigger {
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    gap: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .faq-icon-pill {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq-answer {
+    padding: 0 0.9rem;
+  }
+
+  .faq-answer-inner {
+    padding-bottom: 0.9rem;
+  }
+}
+
+/* 13. Booking form: compact on phones */
+@media (max-width: 640px) {
+  .contact-section {
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .appointment-form-card {
+    padding: 1.1rem;
+  }
+
+  .form-header {
+    margin-bottom: 0.9rem;
+  }
+
+  .form-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .appointment-form {
+    gap: 0.7rem;
+  }
+
+  .form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .form-row-2col+.form-row-2col {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .form-group {
+    gap: 0.25rem;
+    margin-bottom: 0;
+  }
+
+  .form-label {
+    font-size: 0.82rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.6rem 0.75rem;
+    font-size: 16px;
+  }
+
+  .form-textarea {
+    min-height: 64px;
+  }
+
+  .form-note-box {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .form-submit-btn {
+    min-height: 48px;
+  }
+}
+
+/* 14. Footer: compact on phones */
+@media (max-width: 640px) {
+  .site-footer {
+    padding-top: 1.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .footer-top-grid {
+    gap: 1.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .footer-brand-title {
+    font-size: 1.15rem;
+  }
+
+  .footer-tagline-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.5rem 0;
+  }
+
+  .footer-col-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links-list {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0 0.5rem;
+    justify-content: start;
+  }
+
+  .footer-link-item a {
+    min-height: 40px;
+    margin-block: -6px;
+    font-size: 0.95rem;
+  }
+
+  .footer-contact-list>* {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-contact-list a {
+    margin-block: -8px;
+  }
+
+  .footer-disclaimer-box {
+    padding: 0.8rem;
+  }
+
+  .footer-bottom-bar {
+    padding-top: 0.8rem;
+    gap: 0.4rem;
+  }
+}
+
+/* 7. Desktop: remove extra space (banner, steps, contact) */
+@media (min-width: 900px) {
+
+  /* Free-camp banner */
+  .free-camp-section {
+    padding: 1.5rem 0;
+  }
+
+  .free-camp-banner {
+    padding: 1.25rem 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .free-camp-lead {
+    font-size: 1.35rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  /* "Your Visit" steps */
+  .process-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .process-section .section-header-center {
+    margin-bottom: 1.5rem;
+  }
+
+  .process-section .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  /* Contact + booking form */
+  .contact-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .contact-section .section-header-center {
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-section .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .contact-info-card {
+    padding: 1.75rem 2rem;
+  }
+
+  .contact-card-header {
+    margin-bottom: 1rem;
+  }
+
+  .contact-items-list {
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-map-frame {
+    height: 170px;
+    margin-top: 0.5rem;
+  }
+
+  /* Form fills the card: no empty strip at the bottom */
+  .appointment-form-card {
+    padding: 1.75rem 2rem;
+  }
+
+  .form-header {
+    margin-bottom: 1rem;
+  }
+
+  .appointment-form {
+    flex: 1;
+    gap: 0.9rem;
+  }
+
+  .appointment-form>.form-group:has(.form-textarea) {
+    flex: 1;
+  }
+
+  .appointment-form .form-textarea {
+    flex: 1;
+    min-height: 70px;
+    resize: none;
+  }
+}
+
+/* 8. Desktop: contact section, extra-compact */
+@media (min-width: 900px) {
+  .contact-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .contact-section .section-header-center {
+    max-width: 1000px;
+    margin-bottom: 1rem;
+  }
+
+  .contact-section .section-title {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .contact-section .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .contact-grid {
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  /* info card */
+  .contact-info-card {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .contact-card-header {
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-items-list {
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-icon-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contact-icon-circle .icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+  }
+
+  .contact-val {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .contact-map-frame {
+    height: 130px;
+    margin-top: 0.25rem;
+  }
+
+  /* form card */
+  .appointment-form-card {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .form-header {
+    margin-bottom: 0.7rem;
+  }
+
+  .form-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .appointment-form {
+    gap: 0.65rem;
+  }
+
+  .form-row-2col {
+    gap: 0.8rem;
+  }
+
+  .form-group {
+    gap: 0.25rem;
+  }
+
+  .form-label {
+    font-size: 0.82rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .form-note-box {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .form-submit-btn {
+    min-height: 46px;
+    padding-block: 0.7rem;
+  }
+}
+
+/* 9. Desktop: About section, compact */
+@media (min-width: 900px) {
+  .about-section {
+    padding-top: 2.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .about-grid {
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .about-arch-frame {
+    height: 380px;
+    max-width: 360px;
+  }
+
+  .about-content-col {
+    align-self: center;
+  }
+
+  .about-heading {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-body-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-values-row {
+    padding-top: 1.1rem;
+    gap: 0.8rem;
+  }
+
+  .about-value-item {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .about-section+.gold-leaf-divider,
+  .gold-leaf-divider {
+    margin: 1rem auto;
+  }
+}
+
+/* 10. Desktop: Doctor section, compact */
+@media (min-width: 900px) {
+  .doctor-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .doctor-profile-card {
+    padding: 1.5rem 2.25rem;
+  }
+
+  .doctor-card-grid {
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .doctor-portrait-frame {
+    height: 310px;
+  }
+
+  .doctor-name {
+    font-size: 2rem;
+  }
+
+  .doctor-role-title {
+    margin-bottom: 0.7rem;
+    font-size: 1.05rem;
+  }
+
+  .doctor-bio-text {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin-bottom: 0.9rem;
+  }
+
+  .doctor-quote-box {
+    margin-bottom: 1.1rem;
+  }
+
+  .doctor-meta-wrap .btn {
+    min-height: 46px;
+    padding-block: 0.65rem;
+  }
+}

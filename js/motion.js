@@ -72,7 +72,7 @@
         });
         io.unobserve(en.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
     grids.forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (grid) {
@@ -84,7 +84,7 @@
       });
     });
 
-    document.querySelectorAll('.about-arch-frame, .doctor-profile-card').forEach(function (el) {
+    document.querySelectorAll('.about-arch-frame').forEach(function (el) {
       el.classList.add('m-mask');
       var holder = el.parentNode;           /* observe the parent: clipped elements never report as visible */
       holder.m_kids = [el];

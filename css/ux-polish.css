@@ -1,0 +1,217 @@
+/* ===================================================================
+   UX POLISH: bigger tap targets, readable text, accessible gold,
+   "Open now" badge, back-to-top button
+   =================================================================== */
+
+/* 1. Tap targets (44px minimum). Negative margins keep the layout tight. */
+.brand-identity {
+  min-height: 44px;
+}
+
+.header-actions .lang-switch-box button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.mobile-nav-toggle {
+  width: 44px;
+  height: 44px;
+}
+
+.hero-location-row {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.treatment-consult-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+}
+
+.contact-val a,
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+
+.footer-link-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+}
+
+.footer-contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+
+/* 2. Readable text sizes */
+.treatment-chip {
+  font-size: 0.875rem;
+}
+
+.hx-badge .hero-card-text {
+  font-size: 0.875rem;
+}
+
+.brand-sub-title {
+  font-size: 0.8125rem;
+}
+
+/* 3. Accessible gold on light backgrounds (contrast 5.0 instead of 2.9) */
+.bg-ivory .eyebrow,
+.bg-parchment .eyebrow,
+.bg-ivory .eyebrow .icon,
+.bg-parchment .eyebrow .icon {
+  color: #8A6420;
+}
+
+.contact-card-header .eyebrow,
+.contact-card-header .eyebrow .icon {
+  color: var(--gold-light);
+}
+
+.doctor-role-title,
+.trust-strip-band .trust-counter-val {
+  color: #8A6420;
+}
+
+/* 4. "Open now" badge (hero) */
+.ux-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding: 0.45rem 1rem;
+  border-radius: 30px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #FBF7EF;
+  background: rgba(251, 247, 239, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.ux-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8FA096;
+  flex-shrink: 0;
+}
+
+.ux-open.is-open .ux-dot {
+  background: #3DDC84;
+  animation: uxPulse 2s ease-out infinite;
+}
+
+.ux-open.is-closed .ux-dot {
+  background: #F0A04B;
+}
+
+@keyframes uxPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px rgba(61, 220, 132, 0);
+  }
+}
+
+/* 5. Back-to-top */
+.ux-top {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  z-index: 900;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forest);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-light);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(10, 33, 24, 0.3);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 250ms ease, transform 250ms ease, background 200ms ease;
+}
+
+.ux-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.ux-top:hover,
+.ux-top:focus-visible {
+  background: var(--gold);
+  color: #fff;
+}
+
+.ux-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 1025px) {
+  .ux-top {
+    right: auto;
+    left: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-open.is-open .ux-dot {
+    animation: none;
+  }
+}
+
+/* 6. FAQ: fits on one desktop screen (2 columns, tighter spacing) */
+@media (min-width: 900px) {
+  .faq-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .faq-section .section-header-center {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-section .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .faq-container-narrow {
+    max-width: 1100px;
+  }
+
+  .faq-accordion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1.1rem;
+    align-items: start;
+    margin-top: 0;
+  }
+
+  .faq-trigger {
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+  }
+}

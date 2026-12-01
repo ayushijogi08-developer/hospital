@@ -112,30 +112,12 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero-redesign.css">
+  <link rel="stylesheet" href="css/ux-polish.css">
+  <link rel="stylesheet" href="css/mobile-polish.css">
+  <link rel="stylesheet" href="css/motion-plus.css">
 </head>
 
 <body>
-
-  <!-- ===== WELCOME LANGUAGE SCREEN ===== -->
-  <div class="lang-splash" id="lang-splash" role="dialog" aria-modal="true" aria-label="Choose your language">
-    <div class="lang-splash-card">
-      <img src="assets/logo.svg" alt="Sanjivani Logo" class="lang-splash-logo" width="84" height="64">
-      <h2 class="lang-splash-name">સંજીવની <span>આયુર્વેદ પંચકર્મ હોસ્પિટલ</span></h2>
-      <p class="lang-splash-sub">Bardoli &nbsp;·&nbsp; બારડોલી &nbsp;·&nbsp; बारडोली</p>
-      <div class="lang-splash-divider" aria-hidden="true"></div>
-      <p class="lang-splash-welcome">Welcome &nbsp;·&nbsp; સ્વાગત છે &nbsp;·&nbsp; स्वागत है</p>
-      <p class="lang-splash-ask">Choose your language<br>તમારી ભાષા પસંદ કરો<br>अपनी भाषा चुनें</p>
-      <div class="lang-splash-options">
-        <button type="button" class="lang-splash-btn" data-lang-btn="en"><strong>English</strong><small>Continue in
-            English</small></button>
-        <button type="button" class="lang-splash-btn" data-lang-btn="hi"><strong>हिन्दी</strong><small>हिन्दी में जारी
-            रखें</small></button>
-        <button type="button" class="lang-splash-btn" data-lang-btn="gu"><strong>ગુજરાતી</strong><small>ગુજરાતીમાં આગળ
-            વધો</small></button>
-      </div>
-    </div>
-  </div>
-
   <!-- Skip-to-content accessibility link (First focusable element) -->
   <a href="#main-content" class="skip-to-content" data-i18n="skip_to_content">મુખ્ય સામગ્રી પર જાઓ</a>
 
@@ -552,12 +534,8 @@
           <!-- Left: Arch-Frame Image Slot (/assets/images/clinic.jpg) -->
           <div class="about-visual-col reveal">
             <div class="about-arch-frame about-art-frame">
-              <img class="about-mandala" src="assets/about-mandala.svg" alt="" aria-hidden="true">
-              <div class="about-core" aria-hidden="true"><svg class="icon"><use href="#icon-mortar-pestle"></use></svg></div>
-              <svg class="icon about-ico about-ico-1" aria-hidden="true"><use href="#icon-leaf"></use></svg>
-              <svg class="icon about-ico about-ico-2" aria-hidden="true"><use href="#icon-drop-medicine"></use></svg>
-              <svg class="icon about-ico about-ico-3" aria-hidden="true"><use href="#icon-fire"></use></svg>
-              <svg class="icon about-ico about-ico-4" aria-hidden="true"><use href="#icon-leaf"></use></svg>
+              <div class="about-inner-arch" aria-hidden="true"></div>
+              <img class="about-herbs" src="assets/about-herbs.svg" alt="" aria-hidden="true" width="440" height="520" loading="lazy">
             </div>
           </div>
 
@@ -634,12 +612,7 @@
 
             <!-- Portrait Slot in Arch Frame (/assets/images/doctor.jpg) -->
             <div class="doctor-portrait-frame">
-              <picture>
-                <source type="image/webp" srcset="assets/images/doctor.webp">
-                <img src="assets/images/doctor.jpg" alt="વૈદ્ય મનીષ એ. સુરતી (B.A.M.S.) - મુખ્ય આયુર્વેદિક ચિકિત્સક"
-                  class="doctor-portrait-img" width="320" height="400" loading="lazy" decoding="async"
-                  data-i18n-attr="alt:doctor_img_alt">
-              </picture>
+              <img src="assets/doctor-portrait.svg" alt="Vaidya Manish A. Surti, B.A.M.S." class="doctor-portrait-img" width="320" height="400" loading="lazy" decoding="async" data-i18n-attr="alt:doctor_img_alt">
             </div>
 
             <!-- Profile Info & Bio -->
@@ -1909,31 +1882,8 @@
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="js/motion.js" defer></script>
-  <script>
-    /* Welcome language screen: shows on first visit. Add ?welcome=1 to the URL to show it again. */
-    (function () {
-      var splash = document.getElementById('lang-splash');
-      if (!splash) return;
-      var params = new URLSearchParams(location.search);
-      var force = params.get('welcome') === '1';
-      var seen = false;
-      try { seen = localStorage.getItem('sanjivani_lang_chosen') === '1'; } catch (e) { }
-      if (params.get('lang') && !force) seen = true;
-      function closeSplash() {
-        splash.classList.remove('is-open');
-        document.documentElement.classList.remove('splash-lock');
-        try { localStorage.setItem('sanjivani_lang_chosen', '1'); } catch (e) { }
-      }
-      if (!seen || force) {
-        splash.classList.add('is-open');
-        document.documentElement.classList.add('splash-lock');
-      }
-      splash.querySelectorAll('[data-lang-btn]').forEach(function (b) {
-        b.addEventListener('click', function () { setTimeout(closeSplash, 180); });
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSplash(); });
-    })();
-  </script>
+  <script src="js/ux.js" defer></script>
+  <script src="js/motion-plus.js" defer></script>
 </body>
 
 </html>

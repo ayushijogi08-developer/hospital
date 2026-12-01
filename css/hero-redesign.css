@@ -81,21 +81,16 @@ html[lang="gu"] .hx-hero .hero-title, html[lang="hi"] .hx-hero .hero-title { lin
 .trust-strip-band .trust-counter-val { color: var(--gold); }
 .m-marquee { margin-top: 1.5rem; }
 
-/* About art (replaces photo) */
+/* About art: Ayurvedic still life on a parchment arch */
 .about-art-frame {
-  background: radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.22), transparent 60%), linear-gradient(160deg, #0E291F, #173F30);
-  color: var(--gold-light);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(246, 227, 161, 0.35), transparent 60%),
+    linear-gradient(165deg, #FFFBF2 0%, #F3E8D0 100%);
   border: 1px solid var(--gold-border);
+  box-shadow: none;
 }
-.about-mandala { position: absolute; left: 50%; top: 48%; width: 120%; max-width: none; transform: translate(-50%, -50%); animation: hxSpinAbout 140s linear infinite; opacity: 0.9; }
-@keyframes hxSpinAbout { to { transform: translate(-50%, -50%) rotate(360deg); } }
-.about-core { position: absolute; left: 50%; top: 48%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(251, 247, 239, 0.08); border: 1.5px solid var(--gold-light); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(212, 175, 55, 0.25); }
-.about-core .icon { width: 70px; height: 70px; color: var(--gold-light); }
-.about-ico { position: absolute; width: 30px; height: 30px; color: var(--gold-light); opacity: 0.9; }
-.about-ico-1 { top: 13%; left: 16%; }
-.about-ico-2 { top: 20%; right: 14%; }
-.about-ico-3 { bottom: 12%; left: 14%; }
-.about-ico-4 { bottom: 10%; right: 16%; }
+.about-inner-arch { position: absolute; inset: 14px; border: 1px solid rgba(181, 139, 62, 0.55); border-radius: 190px 190px 10px 10px; pointer-events: none; z-index: 2; }
+.about-herbs { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
 /* Responsive */
 @media (max-width: 900px) {
@@ -113,4 +108,3 @@ html[lang="gu"] .hx-hero .hero-title, html[lang="hi"] .hx-hero .hero-title { lin
   .trust-strip-band { margin-top: -3.5rem; }
   .trust-strip-band .trust-band-grid { border-radius: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .about-mandala { animation: none !important; } }
